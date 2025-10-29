@@ -7,3 +7,4 @@
 ^\.wordlist\.txt$
 ^scripts$
 ^\.github$
+^CITATION\.cff$
