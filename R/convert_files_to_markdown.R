@@ -7,7 +7,7 @@
 #' @return Nothing
 #' @export
 convert_files_to_markdown <- function(mkdocs_filenames, md_filename) {
-  testthat::expect_true(length(mkdocs_filenames) > 0)
+  stopifnot(length(mkdocs_filenames) > 0)
   if (length(mkdocs_filenames) == 1) {
     return(convert_file_to_markdown(mkdocs_filenames, md_filename))
   }

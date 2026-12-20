@@ -5,7 +5,7 @@
 #' @examples
 #' get_admonition_type_emoji("warning")
 get_admonition_type_emoji <- function(admonition_type) {
-  testthat::expect_equal(1, length(admonition_type))
+  stopifnot(1 == length(admonition_type))
   if (admonition_type == "info") {
     return(":information_source:")
   }

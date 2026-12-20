@@ -4,15 +4,15 @@
 #' @return a text with regular markdown
 #' @export
 convert_admonition_to_table <- function(text) {
-  testthat::expect_true(length(text) >= 3)
-  testthat::expect_true(is.character(text))
+  stopifnot(length(text) >= 3)
+  stopifnot(is.character(text))
 
   # Heading
   heading <- text[1]
 
 
   admonition_visibility <- stringr::str_split(heading, pattern = " ")[[1]][1]
-  testthat::expect_true(
+  stopifnot(
     admonition_visibility %in% c("!!!", "???", "???-", "???+")
   )
 
@@ -31,7 +31,7 @@ convert_admonition_to_table <- function(text) {
   )
 
   # Empty line
-  testthat::expect_equal(text[2], "")
+  stopifnot(text[2] == "")
 
   # Admonition text
   admonition_text <- stringr::str_sub(text[c(-1, -2)], start = 5)

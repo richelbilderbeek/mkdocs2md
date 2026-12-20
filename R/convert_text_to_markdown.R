@@ -9,8 +9,8 @@ convert_text_to_markdown <- function(
   text,
   keep_tags = TRUE
 ) {
-  testthat::expect_equal(1, length(keep_tags))
-  testthat::expect_true(keep_tags %in% c(TRUE, FALSE))
+  stopifnot(1 == length(keep_tags))
+  stopifnot(keep_tags %in% c(TRUE, FALSE))
 
   if (!keep_tags) {
     text <- convert_text_tags_to_markdown(text)
@@ -44,7 +44,7 @@ convert_text_to_markdown <- function(
       # the title
       table_text <- c("", "", table_text)
     }
-    testthat::expect_equal(length(admonition_text), length(table_text))
+    stopifnot(length(admonition_text) == length(table_text))
     text[admonition_start:admonition_end] <- table_text
   }
   text
@@ -62,11 +62,11 @@ convert_text_tags_to_markdown <- function(
     text,
     pattern = "^---$"
   )
-  testthat::expect_equal(0, length(tags_indices) %% 2)
+  stopifnot(0 == length(tags_indices) %% 2)
   if (length(tags_indices) == 0) return(text)
   from_indices <- tags_indices[seq(1, length(tags_indices) - 1, 2)]
   to_indices   <- tags_indices[seq(2, length(tags_indices) - 0, 2)]
-  testthat::expect_equal(length(from_indices), length(to_indices))
+  stopifnot(length(from_indices) == length(to_indices))
   for (i in seq_len(length(from_indices))) {
     from <- from_indices[i]
     to <- to_indices[i]
