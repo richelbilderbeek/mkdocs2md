@@ -18,6 +18,6 @@ remotes::install_github("richelbilderbeek/mkdocs2md")
 
 ## Usage
 
-```
-
+```r
+mkdocs2md::convert_file_to_markdown("mkdocs_file.md", "markdown_file.md")
 ```
